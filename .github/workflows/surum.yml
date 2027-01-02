@@ -1,0 +1,32 @@
+# Depoya gelen hazır dosyaları Releases sayfasına koyar
+name: Sürüm yayınla
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  surum:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SURUM: v1.2.1
+        run: |
+          # dosyalar 100 MB sınırını aştığı için parça parça durur: birleştir, özetleriyle karşılaştır
+          set -e
+          for f in HeistCrew-Windows.zip HeistCrew.apk HeistCrew.ipa; do cat parca/$f.* > $f; done
+          unzip -q -o HeistCrew-Windows.zip HeistCrew.exe
+          sha256sum -c parca/ozet.txt
+          printf '%s\n' "**Windows:** HeistCrew.exe dosyasını indir ve aç. Windows mavi bir uyarı gösterirse: Ek bilgi > Yine de çalıştır. Oyunun ücretli imzası olmadığı için çıkar. Güvenlik duvarı sorarsa izin ver." "" "**Android:** HeistCrew.apk dosyasını telefona indirip kur." "" "**iPhone / iPad:** HeistCrew.ipa dosyasını Sideloadly ile yükle (iPhone XS / XR ve sonrası)." > not.md
+          if gh release view "$SURUM" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$SURUM" --repo "$GITHUB_REPOSITORY" --notes-file not.md
+          else
+            gh release create "$SURUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Heist Crew 1.2.1" --notes-file not.md
+          fi
+          for d in 1 2 3; do
+            gh release upload "$SURUM" HeistCrew.exe HeistCrew.apk HeistCrew.ipa --clobber --repo "$GITHUB_REPOSITORY" && exit 0
+            sleep 5
+          done
+          exit 1
