@@ -12,21 +12,21 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ github.token }}
-          SURUM: v1.2.1
+          SURUM: v1.3.0
         run: |
           # dosyalar 100 MB sınırını aştığı için parça parça durur: birleştir, özetleriyle karşılaştır
           set -e
-          for f in HeistCrew-Windows.zip HeistCrew.apk HeistCrew.ipa; do cat parca/$f.* > $f; done
+          cat parca/HeistCrew-Windows.zip.* > HeistCrew-Windows.zip
           unzip -q -o HeistCrew-Windows.zip HeistCrew.exe
           sha256sum -c parca/ozet.txt
-          printf '%s\n' "**Windows:** HeistCrew.exe dosyasını indir ve aç. Windows mavi bir uyarı gösterirse: Ek bilgi > Yine de çalıştır. Oyunun ücretli imzası olmadığı için çıkar. Güvenlik duvarı sorarsa izin ver." "" "**Android:** HeistCrew.apk dosyasını telefona indirip kur." "" "**iPhone / iPad:** HeistCrew.ipa dosyasını Sideloadly ile yükle (iPhone XS / XR ve sonrası)." > not.md
+          printf '%s\n' "**Windows:** HeistCrew.exe dosyasını indir ve aç. Windows mavi bir uyarı gösterirse: Ek bilgi > Yine de çalıştır. Oyunun ücretli imzası olmadığı için çıkar. Güvenlik duvarı sorarsa izin ver." "" "**Yeni:** birinci şahıs görünüm, yenilenen insanlar ve araç içleri, yeni arabalar, silahlar ve evler, kahve kafe, daha çok modifiye, otobüs durakları, büfeler, çatı panoları ve yeni patlama." "" "Birlikte oynamak için herkes 1.3.0 kullanmalı. 1.2.1 ile aynı odaya girilemez. Telefon sürümü şimdilik 1.2.1: https://github.com/Alresy/heist-crew-indir/releases/tag/v1.2.1" > not.md
           if gh release view "$SURUM" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release edit "$SURUM" --repo "$GITHUB_REPOSITORY" --notes-file not.md
           else
-            gh release create "$SURUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Heist Crew 1.2.1" --notes-file not.md
+            gh release create "$SURUM" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Heist Crew 1.3.0" --notes-file not.md
           fi
           for d in 1 2 3; do
-            gh release upload "$SURUM" HeistCrew.exe HeistCrew.apk HeistCrew.ipa --clobber --repo "$GITHUB_REPOSITORY" && exit 0
+            gh release upload "$SURUM" HeistCrew.exe --clobber --repo "$GITHUB_REPOSITORY" && exit 0
             sleep 5
           done
           exit 1

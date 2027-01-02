@@ -1,14 +1,14 @@
 # Heist Crew
 
-Arkadaşlarınla oynadığın açık dünya soygun oyunu. Windows, Android, iPhone ve iPad'de çalışır, hepsi birlikte oynar.
+Arkadaşlarınla oynadığın açık dünya soygun oyunu. Windows, Android, iPhone ve iPad'de çalışır.
 
 | Cihaz | İndir |
 |---|---|
-| Windows | [HeistCrew.exe](https://github.com/Alresy/heist-crew-indir/releases/latest/download/HeistCrew.exe) |
-| Android | [HeistCrew.apk](https://github.com/Alresy/heist-crew-indir/releases/latest/download/HeistCrew.apk) |
-| iPhone / iPad | [HeistCrew.ipa](https://github.com/Alresy/heist-crew-indir/releases/latest/download/HeistCrew.ipa) |
+| Windows (1.3.0) | [HeistCrew.exe](https://github.com/Alresy/heist-crew-indir/releases/latest/download/HeistCrew.exe) |
+| Android (1.2.1) | [HeistCrew.apk](https://github.com/Alresy/heist-crew-indir/releases/download/v1.2.1/HeistCrew.apk) |
+| iPhone / iPad (1.2.1) | [HeistCrew.ipa](https://github.com/Alresy/heist-crew-indir/releases/download/v1.2.1/HeistCrew.ipa) |
 
-Birlikte oynamak için herkes aynı sürümü indirmeli.
+Birlikte oynamak için herkes aynı sürümü kullanmalı. Telefon sürümü şimdilik 1.2.1'de, Windows 1.3.0 ile aynı odaya giremez. Telefondaki arkadaşınla oynamak için [Windows 1.2.1](https://github.com/Alresy/heist-crew-indir/releases/tag/v1.2.1) indir.
 
 ## Kurulum
 
